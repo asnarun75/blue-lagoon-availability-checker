@@ -7,7 +7,9 @@ on:
 
 jobs:
   watch:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04   # pinned: "ubuntu-latest" floated to 26.04, whose apt repo dropped packages
+                            # Playwright's --with-deps font list still expects (fonts-unifont etc.),
+                            # intermittently breaking "Install Playwright browser" with exit code 100.
     permissions:
       contents: write        # needed to commit state.json back
 
